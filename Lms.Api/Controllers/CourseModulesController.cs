@@ -55,6 +55,22 @@ namespace Lms.Api.Controllers
             return BadRequest(response);
         }
 
+
+        [AllowAnonymous]
+        [HttpPut("{moduleId}")]
+        public async Task<IActionResult> UpdateModule([FromBody] UpdateCourseModuleRequest request, [FromRoute] Guid moduleId, [FromRoute] Guid courseId, [FromServices] ICommandDispatcher commandDispatcher, CancellationToken cancellationToken)
+        {
+            var cmd = new UpdateCourseModuleCommand(courseId, moduleId);
+            request.Adapt(cmd);
+            await commandDispatcher.DispatcherAsync(cmd, cancellationToken);
+            var response = await CustomMediator.Send(cmd, cancellationToken);
+            if (response.IsSuccessful)
+            {
+                return Ok(response);
+            }
+            return BadRequest(response);
+        }
+
         /// <summary>
         /// Delete a course module
         /// </summary>

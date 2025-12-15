@@ -5,6 +5,7 @@ namespace Lms.ContentDelivery.Domain.Entities
     public class CourseModuleContent : Entity<Guid>
     {
         private readonly List<LessonContent> _lessons = [];
+        public Guid CourseModuleId {  get; private set; }
         public string Title { get; private set; }
         public int Order { get; private set; }
         public string Description { get; private set; }
@@ -12,16 +13,15 @@ namespace Lms.ContentDelivery.Domain.Entities
 
         private CourseModuleContent() { } // EF core
 
-        private CourseModuleContent(Guid id, string title, string description)
+        private CourseModuleContent(Guid courseModuleId, string title, string description)
         {
-            Id = id;
+            CourseModuleId = courseModuleId;
             Title = title;
             Description = description;
         }
 
         public static CourseModuleContent Create(Guid id, string title, string description)
         {
-
             if (string.IsNullOrWhiteSpace(title))
             {
                 throw new ArgumentException("Title is required. ", nameof(title));
@@ -43,19 +43,10 @@ namespace Lms.ContentDelivery.Domain.Entities
             _lessons.Add(lesson);
         }
 
-        //public void AddLessonsToModule(List<LessonContent> lessons)
-        //{
-        //    if (lessons == null)
-        //        throw new ArgumentNullException(nameof(lessons));
-
-        //    //lessons.ForEach(_lessons.Add);
-
-        //    foreach (var lesson in _lessons)
-        //    {
-        //        _lessons.Add(lesson);
-        //        lesson.AssignOrder(_lessons.Count + 1);
-        //    } 
-
-        //}
+        public void UpdateModule(string title, string description)
+        {
+            Title = title;
+            Description = description;
+        }
     }
 }

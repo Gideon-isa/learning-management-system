@@ -24,7 +24,7 @@ namespace Lms.ContentDelivery.Infrastructure.Configuration
 
             builder.HasMany<CourseModuleContent>(c => c.Modules)
                 .WithOne()
-                .HasForeignKey("CourseId")
+                .HasForeignKey("CourseContentDeliveryId")
                 .OnDelete(DeleteBehavior.Cascade);
         }
     }

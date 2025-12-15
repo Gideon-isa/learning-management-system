@@ -57,7 +57,13 @@ namespace Lms.CourseManagement.Domain.Entities
             lesson.AssignOrder(_lessons.Count + 1);
 
             _lessons.Add(lesson);
-        }   
+        }
+        
+        public void UpdateModule(string title, string description)
+        {
+            Title = title;
+            Description = description;
+        }
 
         //public Content AddLesson
         //    (
