@@ -66,7 +66,10 @@ namespace Lms.ContentDelivery.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasDefaultValueSql("NEWID()");
 
-                    b.Property<Guid?>("CourseId")
+                    b.Property<Guid?>("CourseContentDeliveryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CourseModuleId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Description")
@@ -87,7 +90,7 @@ namespace Lms.ContentDelivery.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CourseId");
+                    b.HasIndex("CourseContentDeliveryId");
 
                     b.ToTable("CourseModuleContentDelivery");
                 });
@@ -163,7 +166,7 @@ namespace Lms.ContentDelivery.Infrastructure.Migrations
                 {
                     b.HasOne("Lms.ContentDelivery.Domain.Entities.CourseContent", null)
                         .WithMany("Modules")
-                        .HasForeignKey("CourseId")
+                        .HasForeignKey("CourseContentDeliveryId")
                         .OnDelete(DeleteBehavior.Cascade);
                 });
 

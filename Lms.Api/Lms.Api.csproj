@@ -47,6 +47,7 @@
 
   <ItemGroup>
     <Folder Include="Contracts\ContentDeliveries\" />
+    <Folder Include="Mappings\" />
   </ItemGroup>
 
 </Project>

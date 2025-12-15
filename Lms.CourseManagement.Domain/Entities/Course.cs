@@ -13,7 +13,7 @@ namespace Lms.CourseManagement.Domain.Entities
         public string Description { get; private set; }
         public Guid CategoryId { get; private set; }
         public CourseStatus Status { get; private set; }
-        public Guid InstructorId { get; private set; }
+        public Guid InstructorId { get; private set;  }
         public DateTime? PublishedOn { get; private set; }
 
         private readonly List<CourseModule> _modules = [];
@@ -63,8 +63,18 @@ namespace Lms.CourseManagement.Domain.Entities
         {
             var module = _modules.FirstOrDefault(m => m.Id == moduleId) ??
                 throw new InvalidOperationException("Module not found in this course");
-
             module.AddLessonToModule(lesson);
+        }
+
+        public CourseModule UpdateCourseModule(Guid moduleId, string title, string description)
+        {
+            var courseModule = GetModuleById(moduleId);
+            courseModule.UpdateModule(title, description);
+            if (Status is CourseStatus.Published)
+            {
+                AddDomainEvent(new CourseModuleEditEvent(Id, moduleId, title, description));
+            }
+            return courseModule;
         }
 
         public void Publish()

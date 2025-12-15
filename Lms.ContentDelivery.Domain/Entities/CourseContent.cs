@@ -1,4 +1,5 @@
 ﻿using Lms.SharedKernel.Domain;
+using System.Reflection;
 
 namespace Lms.ContentDelivery.Domain.Entities
 {
@@ -29,7 +30,6 @@ namespace Lms.ContentDelivery.Domain.Entities
         {
             if (string.IsNullOrEmpty(courseTitle) || string.IsNullOrEmpty(courseCode))
                 throw new Exception("Course title or course code cannot be null");
-
             return new CourseContent(id, courseTitle, courseCode, courseCategoryCode, instructorId);
         }
 
@@ -49,6 +49,19 @@ namespace Lms.ContentDelivery.Domain.Entities
             var module = _modules.FirstOrDefault(m => m.Id == moduleId) ??
                 throw new InvalidOperationException("Module not found in this course content");
             _modules.Remove(module);
+        }
+
+        public CourseModuleContent GetCoureseModuleById(Guid courseModuleId)
+        {
+            var module = _modules.FirstOrDefault(m => m.Id == courseModuleId) ??
+                throw new InvalidOperationException("Module not found in this course");
+            return module;
+        }
+
+        public void UpdateCourseModule(Guid courseModuleId, string title, string description)
+        {
+            var module = GetCoureseModuleById(courseModuleId);
+            module.UpdateModule(title, description);
         }
     }
 }
